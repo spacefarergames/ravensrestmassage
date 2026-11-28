@@ -1,0 +1,10 @@
+import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
+import {extname,join} from 'node:path';
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml'};
+const assets={};
+async function walk(dir,prefix=''){for(const entry of await readdir(dir,{withFileTypes:true})){const key=`${prefix}/${entry.name}`,path=join(dir,entry.name);if(entry.isDirectory())await walk(path,key);else assets[key]={type:types[extname(entry.name)]||'application/octet-stream',data:(await readFile(path)).toString('base64')}}}
+await walk('public');await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});
+const booking=await readFile('server/booking.js','utf8');
+const routes=['/','/treatments','/our-people','/faq','/contact','/book','/privacy'];
+const worker=`${booking}\nconst assets=${JSON.stringify(assets)};\nconst routes=${JSON.stringify(routes)};\nexport default {async fetch(request,env){const path=new URL(request.url).pathname.replace(/\\/$/,'')||'/';let response;if(path.startsWith('/api/'))response=await api(request,env);else if(!['GET','HEAD'].includes(request.method))response=new Response('Method not allowed',{status:405});else{let asset=assets[path];let status=200;if(!asset&&!path.includes('.')){asset=assets['/index.html'];if(!routes.includes(path))status=404;}response=asset?new Response(request.method==='HEAD'?null:Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0)),{status,headers:{'Content-Type':asset.type,'Cache-Control':path.startsWith('/assets/')?'public,max-age=86400':'no-cache'}}):new Response('Not found',{status:404});}response.headers.set('X-Content-Type-Options','nosniff');response.headers.set('Referrer-Policy','strict-origin-when-cross-origin');response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()');return response;}};`;
+await writeFile('dist/server/index.js',worker);await writeFile('dist/.openai/hosting.json',await readFile('.openai/hosting.json'));console.log(`Built Worker with ${Object.keys(assets).length} assets.`);

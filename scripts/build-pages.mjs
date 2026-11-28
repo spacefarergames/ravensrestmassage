@@ -1,0 +1,20 @@
+import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
+const base='/ravensrestmassage/';
+await mkdir('_site',{recursive:true});
+await cp('public','_site',{recursive:true});
+await cp('server/booking.js','_site/booking-core.js');
+const prefix=text=>text.replaceAll('href="/','href="'+base).replaceAll('src="/','src="'+base);
+let html=prefix(await readFile('public/index.html','utf8'));
+for(const page of ['','treatments','our-people','faq','contact','book','privacy']){await mkdir('_site/'+page,{recursive:true});await writeFile('_site/'+page+'/index.html',html)}
+await writeFile('_site/404.html',html);
+await writeFile('_site/.nojekyll','');
+let app=prefix(await readFile('public/app.js','utf8'));
+app="import {calendar,validate} from '"+base+"booking-core.js';\n"+app;
+app=app.replace('location.pathname.replace','location.pathname.slice('+String(base.length-1)+').replace');
+app=app.replace("fetch('/api/config')","Promise.resolve(new Response('{}'))");
+app=app.replace("const res=await fetch('/api/calendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})","const res=new Response(calendar(validate(d)),{headers:{'Content-Type':'text/calendar'}})");
+app=app.replace("if(!form.reportValidity())return;status.classList.remove('error');", "if(!form.reportValidity())return;try{validate(draft().d);showFallback();status.classList.remove('error');status.textContent='Your request is ready. Use the email link below to open your email app, then press Send. You can download and attach the calendar event. Your appointment is subject to personal confirmation.';}catch(error){status.classList.add('error');status.textContent=error.message;}return;status.classList.remove('error');");
+app=app.replace('Request my appointment <span>↗</span>','Prepare my booking email <span>↗</span>');
+app=app.replace('No online payment is taken.','Your request will open in your email app. Please press Send there. No online payment is taken.');
+await writeFile('_site/app.js',app);
+console.log('Built GitHub Pages website at /ravensrestmassage/');

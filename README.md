@@ -23,3 +23,8 @@ Owner-supplied logo, David monochrome portrait, and Jake red-shirt portrait (ren
 Qualification wording supplied by owner: VTCT (ITEC) Level 3 Diploma in Massage (RQF). Official awarding-organisation logos are labelled as qualification context, not practice endorsement or approved-centre status. Confirm permission for logo use before public release: https://www.vtctskills.org.uk/policies-and-procedures/brand-policy/.
 
 Company name, number and registered office checked against https://find-and-update.company-information.service.gov.uk/company/17584204/filing-history on 28 November 2026. Massage mood photograph: https://unsplash.com/photos/4ab6ce6db874 (download source: images.unsplash.com/photo-1544161515-4ab6ce6db874). Photo is illustrative and does not represent the premises. Fonts: Google Fonts, Cormorant Garamond and DM Sans.
+
+## GitHub Pages
+
+Run node scripts/build-pages.mjs to build _site for https://spacefarergames.github.io/ravensrestmassage/. GitHub Actions deploys pushes to main. Pages uses static email drafts and browser-generated calendar downloads; it cannot run the automatic email endpoint. Customers must send the prepared message from their email app and attach the downloaded calendar event if needed.
+

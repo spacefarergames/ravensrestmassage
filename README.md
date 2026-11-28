@@ -26,5 +26,5 @@ Company name, number and registered office checked against https://find-and-upda
 
 ## GitHub Pages
 
-Run node scripts/build-pages.mjs to build _site for https://spacefarergames.github.io/ravensrestmassage/. GitHub Actions deploys pushes to main. Pages uses static email drafts and browser-generated calendar downloads; it cannot run the automatic email endpoint. Customers must send the prepared message from their email app and attach the downloaded calendar event if needed.
+Run node scripts/build-pages.mjs to build _site for https://spacefarergames.github.io/ravensrestmassage/. The prebuilt gh-pages branch is the Pages publishing source. GitHub Actions could not run because the account is locked due to a billing issue. To update, rebuild _site, commit its contents within that directory, and push its HEAD to the remote gh-pages branch. Pages uses static email drafts and browser-generated calendar downloads; it cannot run the automatic email endpoint. Customers must send the prepared message from their email app and attach the downloaded calendar event if needed.
 

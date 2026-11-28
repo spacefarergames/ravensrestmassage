@@ -17,4 +17,5 @@ app=app.replace("if(!form.reportValidity())return;status.classList.remove('error
 app=app.replace('Request my appointment <span>↗</span>','Prepare my booking email <span>↗</span>');
 app=app.replace('No online payment is taken.','Your request will open in your email app. Please press Send there. No online payment is taken.');
 await writeFile('_site/app.js',app);
+await writeFile('_site/style.css',(await readFile('public/style.css','utf8')).replaceAll("url('/","url('"+base));
 console.log('Built GitHub Pages website at /ravensrestmassage/');

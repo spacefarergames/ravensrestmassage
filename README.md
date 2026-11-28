@@ -18,9 +18,9 @@ The form validates on the server, uses Resend idempotency keys for retries and s
 
 ## Content and assets
 
-Owner-supplied logo, David monochrome portrait, and Jake red-shirt portrait (rendered monochrome with CSS). No grey-shirt portrait or certificate scans were supplied. Add genuine certificate images and verify any business policies with the owner before public launch; no certificates, memberships, reviews or opening hours have been invented. Yoga pricing and times are enquiry-only.
+Owner-supplied logo, David monochrome portrait, updated Jake monochrome portrait, and the supplied Active IQ diploma photograph. Add genuine certificate images and verify any business policies with the owner before public launch; no certificates, memberships, reviews or opening hours have been invented. Yoga pricing and times are enquiry-only.
 
-Qualification wording supplied by owner: VTCT (ITEC) Level 3 Diploma in Massage (RQF). Official awarding-organisation logos are labelled as qualification context, not practice endorsement or approved-centre status. Confirm permission for logo use before public release: https://www.vtctskills.org.uk/policies-and-procedures/brand-policy/.
+Qualification verified against the owner-supplied certificate: Active IQ Level 3 Diploma in Sports Massage Therapy, awarded 10 July 2019, qualification accreditation no. 601/4930/9. Footer shows the official Active IQ logo and a CSS view of the marks printed on that certificate; they are not represented as individual memberships. Booking calendar and validation permit only Monday, Wednesday and Friday (UK dates).
 
 Company name, number and registered office checked against https://find-and-update.company-information.service.gov.uk/company/17584204/filing-history on 28 November 2026. Massage mood photograph: https://unsplash.com/photos/4ab6ce6db874 (download source: images.unsplash.com/photo-1544161515-4ab6ce6db874). Photo is illustrative and does not represent the premises. Fonts: Google Fonts, Cormorant Garamond and DM Sans.
 

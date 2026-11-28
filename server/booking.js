@@ -16,7 +16,7 @@ export function validate(input,now=new Date()){
  if(!areas.includes(data.area))throw Error('Choose a preferred treatment area.');
  if(data.message.length>1000)throw Error('Keep your message within 1,000 characters.');
  if(input.consent!=='on')throw Error('Please read and accept the privacy notice.');
- const start=londonDate(data.date,data.time);if(start<=now)throw Error('Choose a future date and time.');
+ const start=londonDate(data.date,data.time);if(![1,3,5].includes(new Date(data.date+'T12:00:00Z').getUTCDay()))throw Error('Appointments are available on Monday, Wednesday and Friday only.');if(start<=now)throw Error('Choose a future date and time.');
  if(start.getTime()>now.getTime()+366*86400000)throw Error('Choose a date within the next year.');
  return {...data,start,service:services[data.treatment]};
 }
